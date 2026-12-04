@@ -195,10 +195,10 @@ class TedomHub:
 
                 # --- VYCHYTÁVKA: RPM POJISTKA ---
                 if "rpm" in self.data:
-                    # 26: Připraven, 27: Nepřipraven, 37: Havarijní stop, 45: Čekání
-                    # Pokud je motor v klidu nebo Modbus hlásí nesmyslných < 505 RPM, vynutíme 0.
-                    stavy_klidu = [26, 27, 37, 45, "Připraven", "Nepřipraven", "Havarijní Stop", "Připraven (Waiting)"]
-                    if self.data.get("engine_state") in stavy_klidu or self.data["rpm"] < 505:
+                    # Modbus hlásí v klidu nesmyslné otáčky < 505 RPM – vynutíme 0.
+                    # Číselné kódy stavů se liší podle typu jednotky (47/117: 24 = Připraven,
+                    # 584: 26 = Připraven), proto jen podle otáček
+                    if self.data["rpm"] < 505:
                         self.data["rpm"] = 0
 
             finally:

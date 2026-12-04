@@ -21,7 +21,14 @@ FULL_STATE_MAP = {
     43: "Vypínání jističe", 44: "Ostrovní prov.", 45: "Síťový prov.", 
     46: "Paralelní síť", 47: "RevSync", 48: "Synchronizace", 
     49: "Porucha sítě", 50: "Čeká na start", 51: "Návrat sítě", 
-    55: "Bez časovače", 71: "Syst. Start", 72: "Syst. Stop", 73: "Zahřívání"
+    55: "Bez časovače", 71: "Syst. Start", 72: "Syst. Stop", 73: "Zahřívání",
+    # doplněno podle exportu 47/117 (Table#1), dřív se zobrazovalo jen číslo
+    52: "Víceostr. provoz", 53: "Vícepar. provoz", 54: "Nouzový prov.", 56: "Zapínání síť. jističe",
+    57: "Zpoždění návratu", 58: "Zpoždění přepnutí", 59: "Volnoběh", 60: "Min. stabilizace",
+    61: "Max. stabilizace", 62: "Dochlazování", 63: "Rozepnutí gen. jističe", 64: "Zavírání ventilu",
+    65: "Překryv jističů", 66: "Timeout synchronizace", 67: "Start synchronizace", 68: "Odvětrání plynu",
+    69: "Další start", 70: "Další stop", 74: "Stop bez zátěže", 75: "Žádný", 76: "Zahřívání",
+    77: "Konst. výkon", 78: "Import/export",
 }
 
 # Synchronní generátor (export 584-generator.TXT): Table#1 – stav motoru / stykače
