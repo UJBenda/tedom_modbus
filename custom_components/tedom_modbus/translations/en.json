@@ -42,5 +42,11 @@
         }
       }
     }
+  },
+  "services": {
+    "create_dashboard": {
+      "name": "Create Kogenerace dashboard",
+      "description": "Creates or overwrites the 'Kogenerace' dashboard with a tab per unit."
+    }
   }
 }

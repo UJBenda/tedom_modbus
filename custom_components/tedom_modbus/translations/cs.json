@@ -42,5 +42,11 @@
         }
       }
     }
+  },
+  "services": {
+    "create_dashboard": {
+      "name": "Vytvořit dashboard Kogenerace",
+      "description": "Vytvoří nebo přepíše dashboard „Kogenerace“ se záložkou pro každou jednotku."
+    }
   }
 }

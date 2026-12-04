@@ -20,6 +20,7 @@ from pymodbus.client import AsyncModbusTcpClient
 from .pymodbus_compat import DataType, convert_from_registers, ADDR_KW
 from .plugin_tedom import TedomPlugin
 from .spot_planner import TedomSpotPlanner
+from .dashboard import async_create_dashboard
 from .const import (
     CONF_GEN_TYPE,
     CONF_PRICE_ENTITY,
@@ -73,6 +74,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # Změna v Možnostech (např. typ generátoru) se projeví hned, bez restartu HA
     entry.async_on_unload(entry.add_update_listener(_async_reload_entry))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    # Služba tedom_modbus.create_dashboard (jednou pro celou integraci)
+    if not hass.services.has_service(DOMAIN, "create_dashboard"):
+        async def _create_dashboard(call) -> None:
+            await async_create_dashboard(hass)
+        hass.services.async_register(DOMAIN, "create_dashboard", _create_dashboard)
     planner.start()
     entry.async_on_unload(planner.stop)
 
