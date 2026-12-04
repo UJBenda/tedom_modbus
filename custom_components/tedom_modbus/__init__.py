@@ -131,6 +131,7 @@ class TedomHub:
         
         self._last_run_2 = 0
         self._read_errors = set()  # klíče, u kterých už bylo zalogováno selhání čtení
+        self._connect_failed = False  # stav připojení pro logování (jen změny, ne každý cyklus)
         self._last_run_3 = 0
 
     async def async_connect(self):
@@ -147,7 +148,19 @@ class TedomHub:
         if self._lock.locked(): return
         
         async with self._lock:
-            if not await self.async_connect(): return
+            if not await self.async_connect():
+                # Dřív se tu tiše skončilo – v logu pak nebylo vidět, proč nejdou data
+                if not self._connect_failed:
+                    self._connect_failed = True
+                    _LOGGER.warning(
+                        f"Tedom ({self._name}): Nelze se připojit k {self._host}:{self._port} "
+                        f"(Modbus adresa {self._modbus_addr}) – data se nečtou. Zkontrolujte síť, "
+                        "IP/port v Nastavit a zda se k modulu nepřipojuje jiný klient."
+                    )
+                return
+            if self._connect_failed:
+                self._connect_failed = False
+                _LOGGER.warning(f"Tedom ({self._name}): Spojení s {self._host}:{self._port} obnoveno")
 
             now = _time.time()
             run_2 = (now - self._last_run_2) >= self.interval_2
