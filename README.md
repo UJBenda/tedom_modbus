@@ -80,7 +80,21 @@ Synchronní jednotka má navíc (zatím jen čtení): skluz, úhel fází a vekt
 (konstantní výkon / import-export), žádaný účiník a povolení ostrovního provozu.
 Jalový a zdánlivý výkon, výkon po fázích a sdružená napětí jsou u ní zapnuté hned.
 
-Řídicí panely jednotek (jednotná šablona) jsou v `dashboards/tedom-*.yaml`.
+## Předpřipravený dashboard
+
+Na stránce zařízení kterékoli jednotky (sekce Konfigurace) je tlačítko
+**Vytvořit dashboard Kogenerace** (nebo služba `tedom_modbus.create_dashboard`).
+Založí v postranním panelu dashboard **Kogenerace** se záložkou pro každou jednotku –
+ovládání, plánovač, výkon, generátor a síť, u synchronní jednotky sekce synchronního
+generátoru, motor a teploty, poruchy a servis. Entity dohledá podle jejich interního ID,
+takže sedí i přípony `_2`/`_3`; vypnuté entity vynechá.
+
+Dalším stiskem se dashboard přepíše na výchozí podobu (ruční úpravy se ztratí) – hodí se
+po přidání jednotky nebo nové verzi integrace. Kdyby automatické založení selhalo
+(změna vnitřního API HA), uloží se konfigurace do `/config/tedom_kogenerace_dashboard.yaml`
+a HA zobrazí oznámení s postupem.
+
+Ruční šablony jednotlivých pohledů jsou v `dashboards/tedom-*.yaml`.
 
 ## Poznámky k ComAp
 
